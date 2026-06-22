@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swattik Mukhopadhyay | Portfolio Presentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;background:#0f172a;color:#fff;overflow:hidden}
+.slide{
+    position:absolute; inset:0; padding:8vw;
+    display:flex; flex-direction:column; justify-content:center;
+    opacity:0; transform:translateX(100%);
+    transition:all .8s ease;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+}
+.slide.active{opacity:1;transform:translateX(0)}
+h1{font-size:4rem;margin-bottom:1rem}
+h2{font-size:2.3rem;margin-bottom:1rem;color:#93c5fd}
+p,li{font-size:1.2rem;line-height:1.7}
+ul{padding-left:1.5rem}
+.highlight{color:#60a5fa;font-weight:700}
+.nav{
+position:fixed;bottom:20px;right:20px;display:flex;gap:10px;z-index:10}
+button{
+padding:12px 20px;border:none;border-radius:10px;
+cursor:pointer;font-size:16px;font-weight:600}
+.progress{
+position:fixed;top:0;left:0;height:5px;background:#60a5fa;width:0%;
+z-index:20}
+.small{font-size:1rem;color:#cbd5e1}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<section class="slide active">
+<h1>SWATTIK MUKHOPADHYAY</h1>
+<h2>Geo-Informatics • Remote Sensing • Surveying • Climate & Sustainability</h2>
+<p>Transforming geospatial data into meaningful environmental and engineering solutions.</p>
+<p class="small">Use → arrow key, spacebar, or buttons to navigate.</p>
+</section>
+
+<section class="slide">
+<h2>About Me</h2>
+<p>I am a Geo-Informatics professional with interests in <span class="highlight">GIS, Remote Sensing, Surveying, Climate Science, Sustainability, Carbon Capture, Precision Agriculture, and Environmental Monitoring</span>.</p>
+<p>My work focuses on combining spatial intelligence with real-world environmental and engineering challenges.</p>
+</section>
+
+<section class="slide">
+<h2>Technical Skills</h2>
+<ul>
+<li>GIS: QGIS, ArcGIS, Google Earth Engine</li>
+<li>Remote Sensing: Sentinel, Landsat, MODIS, SAR Analysis</li>
+<li>Surveying: GNSS, GPS, VRS, FKP, Static Survey</li>
+<li>Programming: Python, HTML, CSS</li>
+<li>Spatial Analysis & Mapping</li>
+<li>Environmental and Climate Data Analysis</li>
+</ul>
+</section>
+
+<section class="slide">
+<h2>Major Project Contributions</h2>
+<ul>
+<li>Landfill methane emission assessment using Sentinel-5P.</li>
+<li>Land Surface Temperature analysis using MODIS & Landsat.</li>
+<li>Landfill risk modelling using methane, slope, temperature and nightlight data.</li>
+<li>Precision agriculture analytics using GIS and remote sensing.</li>
+<li>Carbon Capture, Utilization & Storage (CCUS) conceptual studies.</li>
+</ul>
+</section>
+
+<section class="slide">
+<h2>Research Interests</h2>
+<ul>
+<li>Climate Science & Sustainability</li>
+<li>Methane Emission Monitoring</li>
+<li>Carbon Sequestration & CCUS</li>
+<li>Geothermal Energy Applications</li>
+<li>Environmental GIS</li>
+<li>Industry 4.0 and IoT Applications</li>
+</ul>
+</section>
+
+<section class="slide">
+<h2>Selected Achievements</h2>
+<ul>
+<li>Advanced GIS and Remote Sensing studies.</li>
+<li>Spatial modelling and environmental assessment projects.</li>
+<li>Participation in mapping and geospatial outreach initiatives.</li>
+<li>Development of innovative project concepts linking climate and geospatial technologies.</li>
+</ul>
+</section>
+
+<section class="slide">
+<h2>Vision</h2>
+<p>To contribute towards climate resilience, sustainable development, environmental intelligence, and advanced geospatial decision-support systems through innovative research and engineering solutions.</p>
+</section>
+
+<section class="slide">
+<h1>Thank You</h1>
+<h2>Let's Connect</h2>
+<p>Email: your-email@example.com</p>
+<p>LinkedIn: Add your profile</p>
+<p>Portfolio: Add your website</p>
+</section>
+
+<div class="nav">
+<button onclick="prevSlide()">◀ Previous</button>
+<button onclick="nextSlide()">Next ▶</button>
+</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const progress=document.getElementById('progress');
+let current=0;
+
+function showSlide(i){
+slides.forEach(s=>s.classList.remove('active'));
+slides[i].classList.add('active');
+progress.style.width=((i+1)/slides.length*100)+'%';
+}
+function nextSlide(){
+current=(current+1)%slides.length;
+showSlide(current);
+}
+function prevSlide(){
+current=(current-1+slides.length)%slides.length;
+showSlide(current);
+}
+document.addEventListener('keydown',e=>{
+if(e.key==='ArrowRight'||e.key===' ') nextSlide();
+if(e.key==='ArrowLeft') prevSlide();
+});
+setInterval(nextSlide,12000);
+showSlide(0);
+</script>
+</body>
+</html>
